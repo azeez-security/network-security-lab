@@ -7,14 +7,18 @@ Hands-on enterprise firewall and network security lab built to develop Firewall 
 ```mermaid
 flowchart TB
     INET((Internet)) --- NAT[VMware NAT<br/>192.168.68.0/24]
-    NAT --- FW1[OPNsense FW1<br/>WAN em0]
-    FW1 --- HQ[HQ LAN<br/>10.10.10.0/24]
-    FW1 --- DMZ[DMZ<br/>10.10.30.0/24]
-    FW1 --- MGMT[Mgmt<br/>10.99.0.0/24]
-    NAT --- FW2[FortiGate FW2<br/>planned]
-    FW2 --- BR[Branch LAN<br/>10.20.10.0/24]
+    NAT --- FW1[OPNsense FW1]
+    NAT -.- FW2[FortiGate FW2<br/>planned]
+    subgraph HQSITE[HQ site]
+        FW1 --- HQ[HQ LAN<br/>10.10.10.0/24]
+        FW1 --- DMZ[DMZ<br/>10.10.30.0/24]
+        FW1 --- MGMT[Mgmt<br/>10.99.0.0/24]
+        MGMT --- LAPTOP[Admin laptop<br/>10.99.0.1]
+    end
+    subgraph BRSITE[Branch site]
+        FW2 --- BR[Branch LAN<br/>10.20.10.0/24]
+    end
     FW1 -. IPsec site-to-site, planned .- FW2
-    LAPTOP[Admin laptop<br/>10.99.0.1] --- MGMT
 ```
 
 ## IP addressing plan
@@ -61,4 +65,4 @@ Design choices:
 
 ## Author
 
-Azeez Yusuf, Network Security in training. <[LinkedIn URL](https://www.linkedin.com/in/azeez-olawunmi-83b19247/)>
+Azeez Yusuf, Network Security in training. [LinkedIn](https://www.linkedin.com/in/azeez-yusuf-netsec/)
