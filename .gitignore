@@ -1,0 +1,29 @@
+# Firewall configs (password hashes / keys)
+*.xml
+
+# Packet captures – share only sanitised copies
+*.pcap
+*.pcapng
+!captures/sanitised/*.pcapng
+
+# Logs and credentials
+*.log
+*.key
+*.pem
+*.p12
+*.ovpn
+.env
+secrets/
+
+# VMware / ISO files
+*.vmdk
+*.vmx
+*.vmsn
+*.vmem
+*.iso
+*.bz2
+
+# OS / editor files
+Thumbs.db
+desktop.ini
+.vscode/
